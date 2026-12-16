@@ -5,6 +5,11 @@ A local Database course project by Noor Ahmed, University of Baghdad, College of
 
 Students can browse organizations, compare opportunities, apply and record previous training. Companies manage openings and applications. Supervisors track assigned training and evaluations. Administrators can view aggregate statistics. Self-reported training is marked **Unverified**.
 
+
+## Database Design
+
+<img width="4981" height="2001" alt="Internship_ERD_Updated" src="https://github.com/user-attachments/assets/bee7e990-6d30-4ef9-975c-e91811a70a5a" />
+
 ## Run on Windows (CMD)
 
 1. Start MariaDB/MySQL in XAMPP (also start Apache if using phpMyAdmin).
