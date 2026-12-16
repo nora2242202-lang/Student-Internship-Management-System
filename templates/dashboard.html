@@ -1,0 +1,88 @@
+{% extends 'base.html' %}{% block title %}Student Dashboard{% endblock %}{% block content %}
+
+
+
+
+<section class="page-section">
+
+    <h2>Welcome, {{ student_name }}!</h2>
+
+    <p>This is your personal student dashboard.</p>
+
+    <br>
+
+    <a href="/internships" class="main-btn">
+        Explore Opportunities
+    </a>
+
+    <a href="/previous-training" class="secondary-btn">Record Previous Training / My History</a><h2 class="section-title">My Applications</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Internship</th>
+                    <th>Company</th>
+                    <th>Application Date</th>
+                    <th>Application Status</th>
+                    <th>Training Status</th>
+                    <th>Evaluation Score</th>
+                    <th>Feedback</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in applications %}
+
+                <tr>
+
+                    <td>{{ item.internship_title }}</td>
+
+                    <td>{{ item.company_name }}</td>
+
+                    <td>{{ item.application_date }}</td>
+
+                    <td>
+                        <span class="status" data-status="{{ item.application_status|lower }}">
+                            {{ item.application_status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ item.training_status or "Not assigned" }}
+                    </td>
+
+                    <td>
+                        {{ item.score if item.score is not none else "Not Evaluated" }}
+                    </td>
+
+                    <td>
+                        {{ item.feedback or "No feedback yet" }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">
+                        You have not applied for any internships yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

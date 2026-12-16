@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="page-section"><h2>Administrator login</h2><form method="post" class="work-card"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Administrator password<input type="password" name="password" required></label><button class="main-btn">Login</button></form></section>{% endblock %}

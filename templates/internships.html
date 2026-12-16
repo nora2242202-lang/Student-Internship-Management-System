@@ -1,0 +1,82 @@
+{% extends 'base.html' %}{% block title %}Internship Opportunities{% endblock %}{% block content %}
+
+
+
+
+<section class="page-section">
+
+    <h2>Available Internship Opportunities</h2>
+
+    <p>Explore training opportunities offered by companies.</p>
+
+    <form class="work-card field-grid" method="get"><label>Search<input name="q" value="{{ request.args.get('q','') }}" placeholder="Company, field or skill"></label><label>Training mode<select name="mode"><option value="">All modes</option>{% for m in ['On-site','Remote','Hybrid'] %}<option {% if request.args.get('mode')==m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label><button class="main-btn">Filter</button></form><a href="/compare">Compare opportunities</a><div class="cards-container">
+
+        {% for item in opportunities %}
+
+        <div class="internship-card">
+
+            <h3>{{ item.internship_title }}</h3>
+
+            <h4>{{ item.company_name }}</h4>{% if item.is_demo %}<span class="status">Demo opportunity</span>{% endif %}<p>{{ item.training_field or "Field not specified" }}</p><a class="secondary-btn" href="/internships/{{ item.internship_id }}">View details</a>
+
+            <p>{{ item.description or "No description available." }}</p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ item.location or "Not specified" }}
+            </p>
+
+            <p>
+                <strong>Available Seats:</strong>
+                {{ item.available_seats }}
+            </p>
+
+            <p>
+                <strong>Start Date:</strong>
+                {{ item.start_date }}
+            </p>
+
+            <p>
+                <strong>End Date:</strong>
+                {{ item.end_date }}
+            </p>
+
+            <p>
+                <strong>Requirements:</strong>
+                {{ item.requirements or "No specific requirements." }}
+            </p>
+
+            {% if session.get('student_id') %}
+
+                <form action="/apply/{{ item.internship_id }}"
+                      method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                    <button type="submit" class="main-btn">
+                        Apply Now
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="/login" class="main-btn">
+                    Login to Apply
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty-message">
+            No internship opportunities are currently available.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
