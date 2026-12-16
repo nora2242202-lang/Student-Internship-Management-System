@@ -1,4 +1,5 @@
 # University Student Internship Management System
+<img width="1920" height="932" alt="image" src="https://github.com/user-attachments/assets/fb6a67c2-2505-446f-af1b-4679f7a56c78" />
 
 A local Database course project by Noor Ahmed, University of Baghdad, College of Excellence, Department of Data Science. Built with Flask, Jinja and MariaDB on XAMPP.
 
@@ -31,3 +32,4 @@ To test company actions, register a fictional company and publish a demo opportu
 ## Verification status
 
 The original local pilot demonstrated registration, login, application submission, browsing organizations and saving a self-reported training record. Company review, supervisor assignment, evaluation and admin analytics still need an end-to-end run. The repository is intended for local demonstration. Public hosting requires further access-control, deployment and privacy review.
+
