@@ -1,3 +1,4 @@
+![Student Internship Management System](cover.png)
 # University Student Internship Management System
 <img width="1920" height="932" alt="image" src="https://github.com/user-attachments/assets/fb6a67c2-2505-446f-af1b-4679f7a56c78" />
 
